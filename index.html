@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Tarush 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════ LOADING SCREEN ═══════════════════════ -->
+<div id="loading-screen" class="screen active">
+  <div class="loading-doodles">
+    <span class="ld ld1">✨</span>
+    <span class="ld ld2">🌸</span>
+    <span class="ld ld3">⭐</span>
+    <span class="ld ld4">💌</span>
+    <span class="ld ld5">🎀</span>
+    <span class="ld ld6">✨</span>
+    <span class="ld ld7">❤️</span>
+  </div>
+  <div class="loading-content">
+    <p class="loading-text">A little surprise is loading...</p>
+    <div class="progress-track">
+      <div class="progress-bar" id="progress-bar"></div>
+      <div class="progress-glow"></div>
+    </div>
+    <p class="loading-sub">just for you 🌸</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PAGE 1: PASSCODE ═══════════════════════ -->
+<div id="page-passcode" class="screen">
+  <div class="bg-doodles">
+    <span class="bd bd1">☁</span>
+    <span class="bd bd2">⭐</span>
+    <span class="bd bd3">🌸</span>
+    <span class="bd bd4">✨</span>
+    <span class="bd bd5">❤️</span>
+    <span class="bd bd6">☁</span>
+    <span class="bd bd7">⭐</span>
+    <span class="bd bd8">🎀</span>
+  </div>
+  <div class="passcode-card glass-card" id="passcode-card">
+    <div class="card-doodles">
+      <span>🌸</span><span>✨</span><span>⭐</span><span>❤️</span>
+    </div>
+    <h1 class="hello-title">Hello Tarush ❤️</h1>
+    <p class="hello-sub">Enter the secret passcode</p>
+
+    <!-- Display dots -->
+    <div class="pin-dots" id="pin-dots">
+      <span class="dot" id="dot0"></span>
+      <span class="dot" id="dot1"></span>
+      <span class="dot" id="dot2"></span>
+      <span class="dot" id="dot3"></span>
+    </div>
+    <p class="error-msg" id="error-msg">Wrong password, you don't love the developer 😔</p>
+
+    <!-- On-screen keypad -->
+    <div class="keypad" id="keypad">
+      <button class="key-btn" data-val="1">1</button>
+      <button class="key-btn" data-val="2">2</button>
+      <button class="key-btn" data-val="3">3</button>
+      <button class="key-btn" data-val="4">4</button>
+      <button class="key-btn" data-val="5">5</button>
+      <button class="key-btn" data-val="6">6</button>
+      <button class="key-btn" data-val="7">7</button>
+      <button class="key-btn" data-val="8">8</button>
+      <button class="key-btn" data-val="9">9</button>
+      <button class="key-btn key-clear" data-val="clear">✕</button>
+      <button class="key-btn" data-val="0">0</button>
+      <button class="key-btn key-back" data-val="back">⌫</button>
+    </div>
+  </div>
+  <button class="back-btn" id="back-passcode" style="display:none">← back</button>
+</div>
+
+<!-- ═══════════════════════ UNLOCK ANIMATION OVERLAY ═══════════════════════ -->
+<div id="unlock-overlay" class="unlock-overlay">
+  <canvas id="unlock-canvas"></canvas>
+</div>
+
+<!-- ═══════════════════════ PAGE 2: BIRTHDAY TITLE ═══════════════════════ -->
+<div id="page-title" class="screen">
+  <canvas id="title-canvas" class="bg-canvas"></canvas>
+  <div class="title-content">
+    <div class="title-deco top-deco">
+      <span>🎀</span><span>✨</span><span>🌸</span>
+    </div>
+    <h1 class="birthday-main">Happy 18th Birthday</h1>
+    <h2 class="birthday-name">Tarush ❤️</h2>
+    <p class="birthday-sub">Made specially for my favorite human.</p>
+    <div class="title-deco bot-deco">
+      <span>🌸</span><span>⭐</span><span>🎀</span>
+    </div>
+    <p class="click-hint">click anywhere to continue ✨</p>
+  </div>
+  <button class="back-btn" id="back-title">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 3: LETTER ═══════════════════════ -->
+<div id="page-letter" class="screen">
+  <div class="letter-doodles">
+    <span class="ldl l1">💌</span>
+    <span class="ldl l2">🌸</span>
+    <span class="ldl l3">✨</span>
+    <span class="ldl l4">❤️</span>
+    <span class="ldl l5">⭐</span>
+    <span class="ldl l6">🎀</span>
+    <span class="ldl l7">☁</span>
+  </div>
+  <div class="letter-card glass-card">
+    <div class="letter-header">
+      <span>💌</span>
+      <h3>A little note for you</h3>
+      <span>💌</span>
+    </div>
+    <div class="letter-body" id="letter-body"></div>
+    <div class="letter-footer">
+      <span>❤️</span><span>🌸</span><span>✨</span>
+    </div>
+  </div>
+  <p class="click-hint floating">click anywhere to continue ✨</p>
+  <button class="back-btn" id="back-letter">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 4: HEART CANVAS ═══════════════════════ -->
+<div id="page-heart" class="screen heart-page">
+  <canvas id="heart-canvas"></canvas>
+  <div class="heart-overlay-text">
+    <p id="heart-label">made with love ❤️</p>
+  </div>
+  <p class="click-hint floating" style="color:#ffb6c1">click anywhere to continue ✨</p>
+  <button class="back-btn" id="back-heart" style="color:#ffb6c1">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 5: FLASHCARDS ═══════════════════════ -->
+<div id="page-flash" class="screen">
+  <div class="flash-doodles">
+    <span>🌸</span><span>⭐</span><span>✨</span><span>❤️</span>
+  </div>
+  <div class="flash-header">
+    <h2>Little things I love about you</h2>
+    <p>click the card to flip ✨</p>
+  </div>
+  <div class="flashcard-scene" id="flashcard-scene">
+    <div class="flashcard" id="flashcard">
+      <div class="fc-front"></div>
+      <div class="fc-back"></div>
+    </div>
+    <!-- shadow cards -->
+    <div class="fc-shadow fc-s1"></div>
+    <div class="fc-shadow fc-s2"></div>
+  </div>
+  <div class="flash-counter" id="flash-counter">1 / 8</div>
+  <p class="click-hint floating after-all" id="flash-next-hint" style="display:none">click anywhere to continue ✨</p>
+  <button class="back-btn" id="back-flash">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 6: NIGHT SKY ═══════════════════════ -->
+<div id="page-night" class="screen night-page">
+  <canvas id="night-canvas" class="bg-canvas"></canvas>
+  <!-- Moon -->
+  <div class="moon"></div>
+  <!-- Floating wishes -->
+  <div class="wishes-container" id="wishes-container"></div>
+  <p class="night-quote">Every star up there is rooting for you 🌙</p>
+  <p class="click-hint floating" style="color:#c9b3ff">click anywhere to continue ✨</p>
+  <button class="back-btn" id="back-night" style="color:#c9b3ff">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 7: CELEBRATION ═══════════════════════ -->
+<div id="page-celebration" class="screen">
+  <canvas id="confetti-canvas" class="bg-canvas"></canvas>
+  <div class="celebration-center">
+    <!-- Cake SVG illustration -->
+    <div class="cake-wrap">
+      <svg viewBox="0 0 200 220" class="cake-svg" xmlns="http://www.w3.org/2000/svg">
+        <!-- plate -->
+        <ellipse cx="100" cy="198" rx="80" ry="12" fill="#f4c2c2" opacity="0.5"/>
+        <!-- cake base -->
+        <rect x="30" y="130" width="140" height="65" rx="10" fill="#ffb6c1"/>
+        <rect x="30" y="130" width="140" height="20" rx="8" fill="#ff8fab"/>
+        <!-- middle layer -->
+        <rect x="40" y="90" width="120" height="50" rx="8" fill="#ffd6e0"/>
+        <rect x="40" y="90" width="120" height="15" rx="6" fill="#ffb6c1"/>
+        <!-- top layer -->
+        <rect x="55" y="58" width="90" height="40" rx="8" fill="#e8b4d8"/>
+        <rect x="55" y="58" width="90" height="12" rx="6" fill="#d4a0c8"/>
+        <!-- drips -->
+        <path d="M50 130 Q55 145 50 155" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M80 130 Q85 148 82 160" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M120 130 Q125 148 122 162" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M155 130 Q160 145 156 155" stroke="#ff8fab" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- candles -->
+        <rect x="75" y="38" width="8" height="22" rx="3" fill="#c8a4d4"/>
+        <rect x="96" y="32" width="8" height="28" rx="3" fill="#f9c784"/>
+        <rect x="117" y="38" width="8" height="22" rx="3" fill="#a8d4c8"/>
+        <!-- flames -->
+        <ellipse cx="79" cy="35" rx="4" ry="6" fill="#ffd700" opacity="0.9" class="flame f1"/>
+        <ellipse cx="100" cy="28" rx="4" ry="7" fill="#ff9900" opacity="0.9" class="flame f2"/>
+        <ellipse cx="121" cy="35" rx="4" ry="6" fill="#ffd700" opacity="0.9" class="flame f3"/>
+        <!-- sprinkles -->
+        <rect x="60" y="100" width="6" height="3" rx="1" fill="#ff8fab" transform="rotate(30 60 100)"/>
+        <rect x="90" y="105" width="6" height="3" rx="1" fill="#c8a4d4" transform="rotate(-20 90 105)"/>
+        <rect x="120" y="98" width="6" height="3" rx="1" fill="#a8d4c8" transform="rotate(45 120 98)"/>
+        <rect x="140" y="108" width="6" height="3" rx="1" fill="#ffd700" transform="rotate(-10 140 108)"/>
+        <!-- stars on cake -->
+        <text x="68" y="125" font-size="12">⭐</text>
+        <text x="105" y="122" font-size="10">🌸</text>
+        <text x="135" y="125" font-size="12">⭐</text>
+        <!-- "18" text -->
+        <text x="85" y="48" font-size="14" font-family="Caveat,cursive" fill="#fff" font-weight="700">18</text>
+      </svg>
+    </div>
+    <div class="balloons">
+      <div class="balloon b1"></div>
+      <div class="balloon b2"></div>
+      <div class="balloon b3"></div>
+      <div class="balloon b4"></div>
+      <div class="balloon b5"></div>
+    </div>
+    <h2 class="cel-title">Let's celebrate! 🎉</h2>
+    <p class="cel-sub">You only turn 18 once ✨</p>
+  </div>
+  <p class="click-hint floating">click anywhere to continue ✨</p>
+  <button class="back-btn" id="back-cel">← back</button>
+</div>
+
+<!-- ═══════════════════════ PAGE 8: FINAL ═══════════════════════ -->
+<div id="page-final" class="screen final-page">
+  <canvas id="final-canvas" class="bg-canvas"></canvas>
+  <div class="final-content">
+    <h1 class="final-title">Happy 18th Birthday ❤️</h1>
+    <p class="final-sub">love you my sada hua aaluu</p>
+    <div class="final-doodles">
+      <span class="fd fd1">❤️</span>
+      <span class="fd fd2">🌸</span>
+      <span class="fd fd3">✨</span>
+      <span class="fd fd4">⭐</span>
+      <span class="fd fd5">💌</span>
+      <span class="fd fd6">🎀</span>
+    </div>
+    <p class="final-end">forever and always 🫶</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ EASTER EGG OVERLAYS ═══════════════════════ -->
+<div id="easter-toast" class="easter-toast"></div>
+<div id="sparkle-container" class="sparkle-container"></div>
+<canvas id="heart-burst-canvas" class="heart-burst-canvas"></canvas>
+
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="heart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
